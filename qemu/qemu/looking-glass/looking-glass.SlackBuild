@@ -89,6 +89,14 @@ cd ../..
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
   | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
 
+# Adicionando seu usuário ao grupo kvm
+if ! id -nG "${SUDO_USER:-$USER}" | grep -qw "kvm"; then
+    usermod -aG kvm "${SUDO_USER:-$USER}"
+fi
+
+# Compartilhando a RAM e dando permissão ao usuário (precisa reiniciar o computador)
+install -Dm644 $CWD/$PRGNAM.conf $PKG/etc/tmpfiles.d/$PRGNAM.conf
+
 mkdir -p $PKG/usr/doc/$PRGNAM-$VERSION
 cp -a AUTHORS CONTRIBUTORS LICENSE README* VERSION $PKG/usr/doc/$PRGNAM-$VERSION
 cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
