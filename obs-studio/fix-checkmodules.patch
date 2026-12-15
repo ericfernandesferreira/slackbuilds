@@ -1,21 +1,23 @@
-diff -ruN obs-studio-31.0.0-beta2/plugins/CMakeLists.txt obs-studio-31.0.0-beta2-patched/plugins/CMakeLists.txt
---- obs-studio-31.0.0-beta2/plugins/CMakeLists.txt	2024-10-21 13:18:05.000000000 -0300
-+++ obs-studio-31.0.0-beta2-patched/plugins/CMakeLists.txt	2024-10-23 12:46:57.211733258 -0300
-@@ -56,8 +56,6 @@
- add_obs_plugin(mac-virtualcam PLATFORMS MACOS)
- add_obs_plugin(nv-filters PLATFORMS WINDOWS)
- 
+diff -ruN obs-studio-33.0.3/plugins/CMakeLists.txt obs-studio-33.0.3-patched/plugins/CMakeLists.txt
+--- obs-studio-33.0.3/plugins/CMakeLists.txt	2026-11-21 22:15:47.000000000 -0300
++++ obs-studio-33.0.3-patched/plugins/CMakeLists.txt	2026-12-15 02:06:24.009567215 -0300
+@@ -83,9 +83,6 @@
+ add_core_module(mac-videotoolbox PLATFORMS MACOS)
+ add_core_module(mac-virtualcam PLATFORMS MACOS)
+ add_core_module(nv-filters PLATFORMS WINDOWS)
+-
 -check_obs_browser()
 -
- add_obs_plugin(obs-ffmpeg)
- add_obs_plugin(obs-filters)
- add_obs_plugin(obs-libfdk)
-@@ -77,8 +75,6 @@
+ add_core_module(obs-ffmpeg)
+ add_core_module(obs-filters)
+ add_core_module(obs-libfdk)
+@@ -104,9 +101,6 @@
+     WITH_MESSAGE
  )
- add_obs_plugin(obs-webrtc)
- 
+ add_core_module(obs-webrtc)
+-
 -check_obs_websocket()
 -
- add_obs_plugin(obs-x264)
- add_obs_plugin(oss-audio PLATFORMS FREEBSD OPENBSD)
- add_obs_plugin(rtmp-services)
+ add_core_module(obs-x264)
+ add_core_module(oss-audio PLATFORMS FREEBSD OPENBSD)
+ add_core_module(rtmp-services)
