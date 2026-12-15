@@ -23,7 +23,7 @@
 # Modified again by Eric Fernandes Ferreira <candelabrus@gmail.com> for my personal use
 
 PRGNAM=gimp
-VERSION=${VERSION:-3.2.4}
+VERSION=${VERSION:-3.2.8}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 
@@ -82,7 +82,6 @@ cd build
     --localstatedir=/var \
     --mandir=/usr/man \
     --buildtype=release \
-    -Dilbm=disabled \
     -Dcheck-update=no \
     -Dgi-docgen=disabled \
     -Dappdata-test=disabled \
