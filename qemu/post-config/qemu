@@ -1,0 +1,17 @@
+#!/bin/bash
+
+GUEST_NAME="$1"
+ACTION="$2"
+STATE="$3"
+
+# Nome exato da sua VM do Windows no virt-manager
+TARGET_VM="Windows"
+
+if [ "$GUEST_NAME" != "$TARGET_VM" ]; then
+    exit 0
+fi
+
+# Executa o BIND antes de iniciar a VM
+if [ "$ACTION" = "prepare" ] && [ "$STATE" = "begin" ]; then
+    /etc/libvirt/hooks/kvm-bind.sh
+fi

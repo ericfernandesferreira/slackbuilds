@@ -1,0 +1,29 @@
+É necessário ativar o IVSHMEM para que funcione o looking-glass e poder aparecer os drivers no Windows para serem instalados.
+
+Edite a sua VM com o seguinte comando:
+sudo virsh edit "NomeDaSuaVM"
+
+No final do arquivo antes do:
+  </devices>
+</domain>
+
+Você adiciona:
+<shmem name='looking-glass'>
+      <model type='ivshmem-plain'/>
+      <size unit='M'>64</size>
+    </shmem>
+
+Quando iniciar o Windows você vai precisar baixar o virtio-win.iso fornecido pelo Fedora para poder instalar os drivers.
+https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/
+
+Após isso, no Windows, você vai precisar instalar um Virtual Display Driver, para que o looking glass funcione você vai precisar de um segundo monitor.
+https://github.com/VirtualDrivers/Virtual-Display-Driver/tags
+
+E então instale o Looking Glass (host) no Windows
+https://looking-glass.io/downloads
+
+Agora no Slackware você precisa rodar o looking glass
+
+
+
+
