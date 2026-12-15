@@ -23,7 +23,7 @@
 #  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 PRGNAM=mesa
-VERSION=${VERSION:-26.2.0}
+VERSION=${VERSION:-26.3.2}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 
@@ -85,7 +85,7 @@ cd build
     -Dgallium-va=disabled \
     -Dgallium-rusticl=false \
     -Dvulkan-drivers=intel,swrast \
-    -Dvulkan-layers=device-select,overlay,screenshot,anti-lag \
+    -Dvulkan-layers=device-select,overlay,screenshot \
     -Dgbm=enabled \
     -Dglx=dri \
     -Degl=enabled \
