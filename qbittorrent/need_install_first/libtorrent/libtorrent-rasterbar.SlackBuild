@@ -26,7 +26,7 @@
 
 PRGNAM=libtorrent-rasterbar
 SRCNAM=libtorrent
-VERSION=${VERSION:-2.0.13}
+VERSION=${VERSION:-2.0.16}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 
