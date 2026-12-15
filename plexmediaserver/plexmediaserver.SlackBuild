@@ -30,8 +30,8 @@
 # Modified again by Eric Fernandes Ferreira <candelabrus@gmail.com> for my personal use
 
 PRGNAM=plexmediaserver
-VERSION=${VERSION:-1.43.3.10828}
-COMMIT=00f62d37d
+VERSION=${VERSION:-1.43.6.11212}
+COMMIT=fa660d0cd
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 
