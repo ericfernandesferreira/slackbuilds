@@ -84,7 +84,6 @@ cd build
     --mandir=/usr/man \
     --buildtype=release \
     -Dtests=false \
-    -Dgtkdoc=disabled \
     -Dsystemd=disabled \
     -Ddocbook_docs=disabled \
     -Dsystem_bubblewrap=true \
