@@ -26,7 +26,7 @@
 
 PRGNAM=discord
 SRCNAM=Discord
-VERSION=${VERSION:-1.0.150}
+VERSION=${VERSION:-1.0.177}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 
@@ -38,7 +38,7 @@ if [ -z "$ARCH" ]; then
   esac
 fi
 
-wget -c https://dl.discordapp.net/apps/linux/$VERSION/$PRGNAM-$VERSION.deb
+wget -c https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/$VERSION/$SRCNAM.deb
 
 CWD=$(pwd)
 TMP=${TMP:-/tmp/SBo}
@@ -64,18 +64,13 @@ set -e
 rm -rf $PKG
 mkdir -p $TMP $PKG $OUTPUT
 cd $PKG
-ar p $CWD/$PRGNAM-$VERSION.deb data.tar.gz | tar -xz
+ar p $CWD/$SRCNAM.deb data.tar.gz | tar -xz
 chown -R root:root .
 find -L . \
  \( -perm 777 -o -perm 775 -o -perm 750 -o -perm 711 -o -perm 555 \
   -o -perm 511 \) -exec chmod 755 {} \; -o \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
-
-mkdir -p $PKG/opt/$PRGNAM
-install -Dm755 $PKG/usr/bin/$PRGNAM $PKG/opt/$PRGNAM/$PRGNAM
-install -Dm755 $PKG/usr/share/$PRGNAM/updater_bootstrap $PKG/opt/$PRGNAM/updater_bootstrap
-ln -sf /opt/$PRGNAM/$PRGNAM $PKG/usr/bin/$PRGNAM
 
 find $PKG -print0 | xargs -0 file | grep -e "executable" -e "shared object" | grep ELF \
   | cut -f 1 -d : | xargs strip --strip-unneeded 2> /dev/null || true
@@ -88,7 +83,6 @@ mv $PKG/usr/share/doc/discord/copyright $PKG/usr/doc/$PRGNAM-$VERSION
 cat $CWD/$PRGNAM.SlackBuild > $PKG/usr/doc/$PRGNAM-$VERSION/$PRGNAM.SlackBuild
 
 # Don't need these:
-rm -rf $PKG/usr/share/$PRGNAM/{postinst.sh,updater_bootstrap}
 rm -rf $PKG/usr/share/doc $PKG/usr/share/lintian $PKG/etc
 
 mkdir -p $PKG/install
