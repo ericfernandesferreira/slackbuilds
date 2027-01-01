@@ -28,7 +28,7 @@
 # Modified again by Eric Fernandes Ferreira <candelabrus@gmail.com> for my personal use
 
 PRGNAM=obs-studio
-VERSION=${VERSION:-33.0.3}
+VERSION=${VERSION:-33.1.0}
 BUILD=${BUILD:-1}
 TAG=${TAG:-_SBo}
 
@@ -89,6 +89,7 @@ cd build
     -DENABLE_JACK=ON \
     -DENABLE_AJA=OFF \
     -DENABLE_VLC=OFF \
+    -DENABLE_VST3=OFF \
     -DENABLE_QSV11=OFF \
     -DENABLE_LIBFDK=ON \
     -DENABLE_WEBRTC=OFF \
