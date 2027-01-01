@@ -1,7 +1,7 @@
-diff -ruN nvtop-3.1.0/CMakeLists.txt nvtop-3.1.0-patched/CMakeLists.txt
---- nvtop-3.1.0/CMakeLists.txt	2024-02-23 11:41:56.000000000 -0300
-+++ nvtop-3.1.0-patched/CMakeLists.txt	2024-09-04 02:00:37.140856916 -0300
-@@ -116,7 +116,7 @@
+diff -ruN nvtop-4.1.0/CMakeLists.txt nvtop-4.1.0-patched/CMakeLists.txt
+--- nvtop-4.1.0/CMakeLists.txt	2026-12-30 08:18:20.000000000 -0300
++++ nvtop-4.1.0-patched/CMakeLists.txt	2026-12-31 21:59:05.214172967 -0300
+@@ -207,7 +207,7 @@
    IMMEDIATE @ONLY)
  install(FILES
    "${CMAKE_CURRENT_BINARY_DIR}/manpage/nvtop"
@@ -9,4 +9,13 @@ diff -ruN nvtop-3.1.0/CMakeLists.txt nvtop-3.1.0-patched/CMakeLists.txt
 +  DESTINATION man/man1/
    PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
    RENAME nvtop.1)
- install(FILES
+ if(NVTOP_AGGREGATOR_BUILT)
+@@ -217,7 +217,7 @@
+     IMMEDIATE @ONLY)
+   install(FILES
+     "${CMAKE_CURRENT_BINARY_DIR}/manpage/nvtop-aggregate"
+-    DESTINATION share/man/man1/
++    DESTINATION man/man1/
+     PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
+     RENAME nvtop-aggregate.1)
+ endif()
