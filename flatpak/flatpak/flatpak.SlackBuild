@@ -86,8 +86,8 @@ cd build
     -Dtests=false \
     -Dsystemd=disabled \
     -Ddocbook_docs=disabled \
-    -Dsystem_bubblewrap=true \
-    -Dsystem_dbus_proxy=true \
+    -Dsystem_bubblewrap=/usr/bin/bwrap \
+    -Dsystem_dbus_proxy=/usr/bin/xdg-dbus-proxy \
     ..
 
   meson configure
