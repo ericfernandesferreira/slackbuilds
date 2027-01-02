@@ -1,0 +1,19 @@
+# HOW TO EDIT THIS FILE:
+# The "handy ruler" below makes it easier to edit a package description.  Line
+# up the first '|' above the ':' following the base package name, and the '|' on
+# the right side marks the last column you can put a character in.  You must make
+# exactly 11 lines for the formatting to be correct.  It's also customary to
+# leave one space after the ':'.
+
+                  |-----handy-ruler------------------------------------------------------|
+blueprint-compiler: A markup language for GTK user interface files.
+blueprint-compiler:
+blueprint-compiler: GtkBuilder XML format is quite verbose, and many app developers don't
+blueprint-compiler: like using WYSIWYG editors for creating UIs. Blueprint files are
+blueprint-compiler: intended to be a concise, easy-to-read format that makes it easier to
+blueprint-compiler: create and edit GTK UIs.
+blueprint-compiler:
+blueprint-compiler:
+blueprint-compiler:
+blueprint-compiler: Homepage: https://github.com/GNOME/blueprint-compiler
+blueprint-compiler:
